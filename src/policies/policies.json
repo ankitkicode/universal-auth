@@ -1,0 +1,16 @@
+[
+  {
+    "id": "P_admin_all",
+    "description": "Admins can do everything",
+    "resource": "*",
+    "action": "*",
+    "condition": "subject.role === 'admin'"
+  },
+  {
+    "id": "P_owner_only",
+    "description": "Owner can manage their resources",
+    "resource": "*",
+    "action": "*",
+    "condition": "resource.owner && resource.owner.toString() === subject.id.toString()"
+  }
+]
